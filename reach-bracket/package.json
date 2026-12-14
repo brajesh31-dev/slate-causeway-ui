@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/slate-causeway-ui-reach-bracket",
+  "version": "1.0.0",
+  "description": "Ordered native survey range bracket",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/slate-causeway-ui.git",
+    "directory": "reach-bracket"
+  },
+  "exports": {
+    ".": "./reach-bracket.js"
+  },
+  "files": [
+    "reach-bracket.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
