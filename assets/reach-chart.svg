@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="365" viewBox="0 0 1060 365" fill="none">
+<defs>
+ <linearGradient id="field" x2=".4" y2="1"><stop stop-color="#5d716c"/><stop offset=".5" stop-color="#354b50"/><stop offset="1" stop-color="#192e33"/></linearGradient>
+ <linearGradient id="river" x2=".8" y2="1"><stop stop-color="#93d2bf"/><stop offset=".5" stop-color="#4b9eac"/><stop offset="1" stop-color="#67b1b5"/></linearGradient>
+ <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M0 29V0h29" stroke="#cbd0ac" stroke-opacity=".17"/></pattern>
+ <path id="flow" d="M-30 260C156 94 273 231 437 152s216-8 293 29 179-7 352-134"/>
+</defs>
+<rect width="1060" height="365" rx="27" fill="#d4c7a9"/><rect x="10" y="10" width="1040" height="345" rx="19" fill="url(#field)"/>
+<rect x="19" y="19" width="1022" height="327" rx="16" fill="url(#grid)" stroke="#a1a78b"/>
+<g stroke="#b5b69b" stroke-opacity=".43" stroke-width="1.2"><path d="M22 182c131-110 246 7 398-93 133-87 250-41 341 21s183 6 278-69M22 204c144-111 246 6 401-97 126-84 244-32 332 25s189 4 284-73M22 224c154-111 245 5 402-92 124-76 238-28 327 22s191 3 287-73M22 299c92-63 196-80 277-48s137 22 274-28 220 83 350 13l116-75M23 324c84-64 200-79 274-49s145 22 281-23 216 83 355 13l105-72M127 344c60-36 132-52 187-27s125 10 268-34 220 82 359 12l98-67"/></g>
+<use href="#flow" transform="translate(0 7)" stroke="#17353c" stroke-width="24" opacity=".68"/>
+<use href="#flow" stroke="#b9dfcc" stroke-width="17" opacity=".4"/><use href="#flow" stroke="url(#river)" stroke-width="12"/><use href="#flow" stroke="#e1f6d6" stroke-width="1.9" stroke-dasharray="4 6"/>
+<g stroke="#e9d194"><path d="M522 75v177m294-177v177M522 75h294m-294 177h294" stroke-width="2"/><path d="M522 77h20m-20 174h20m254-174h20m-20 174h20" stroke-width="7"/></g>
+<g fill="#e5d4a6" font-family="monospace" font-size="15" letter-spacing="3"><text x="55" y="62">CA-03  /  REACH SURVEY</text><text x="56" y="312">RIVER DATUM  /  ILLUSTRATIVE CHART</text><text x="536" y="67">UPSTREAM</text><text x="698" y="274">DOWNSTREAM</text></g>
+<path d="M930 281v43m-22-22h44m-22-21 4 13h-8z" stroke="#eddfab" stroke-width="1.25"/>
+</svg>
