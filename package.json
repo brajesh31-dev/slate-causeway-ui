@@ -1,0 +1,13 @@
+{
+  "name": "@brajesh31-dev/slate-causeway-ui",
+  "version": "1.0.0",
+  "description": "Browser-native engineering instruments with etched slate and river survey art",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {"type":"git","url":"https://github.com/brajesh31-dev/slate-causeway-ui.git"},
+  "exports": {".": "./reach-bracket/reach-bracket.js", "./reach-bracket": "./reach-bracket/reach-bracket.js"},
+  "files": ["reach-bracket/reach-bracket.js", "README.md", "LICENSE"],
+  "engines": {"node":">=22"},
+  "scripts": {"test":"node --test tests/contracts.test.mjs","test:browser":"node tests/chromium.mjs","test:packages":"node tests/packages.mjs"}
+}
