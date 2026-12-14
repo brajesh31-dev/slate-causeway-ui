@@ -9,6 +9,8 @@
     "type": "git",
     "url": "https://github.com/brajesh31-dev/slate-causeway-ui.git"
   },
+  "homepage": "https://brajesh31-dev.github.io/slate-causeway-ui/",
+  "sideEffects": true,
   "exports": {
     ".": "./slate-causeway-ui.js",
     "./reach-bracket": "./reach-bracket/reach-bracket.js",
@@ -21,12 +23,14 @@
     "lock-stages/lock-stages.js",
     "datum-switch/datum-switch.js",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE.md"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "build": "node tools/build.mjs",
     "test": "node --test tests/contracts.test.mjs",
     "test:browser": "node tests/chromium.mjs",
     "test:packages": "node tests/packages.mjs"
