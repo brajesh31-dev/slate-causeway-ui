@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/slate-causeway-ui-lock-stages",
+  "version": "1.0.0",
+  "description": "Four-stage workflow status and step navigation",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/slate-causeway-ui.git",
+    "directory": "lock-stages"
+  },
+  "exports": {
+    ".": "./lock-stages.js"
+  },
+  "files": [
+    "lock-stages.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
