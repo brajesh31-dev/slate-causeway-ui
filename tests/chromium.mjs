@@ -62,7 +62,7 @@ try{
   };
   await cdp('Runtime.enable');
   await open('/');
-  assert.equal(await run("!!document.querySelector('slate-reach-bracket')?.shadowRoot"),true);
+  assert.equal(await run("['reach-bracket','lock-stages','datum-switch'].every(n=>!!document.querySelector('slate-'+n)?.shadowRoot)"),true);
   await open('/reach-bracket/');
   await cdp('Page.bringToFront');
   await cdp('Emulation.setFocusEmulationEnabled',{enabled:true});
@@ -123,12 +123,120 @@ try{
   assert.equal(await run('host.shadowRoot.getAnimations().length'),0);
   assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
   assert.equal(await run('panel.querySelector("[role=status]").textContent'),'Survey reach 24 to 59 kilometers.');
+  const tapAt=async ([x,y])=>{
+    await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:0}]});
+    await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await delay(75);
+  };
+  await open('/lock-stages/');
+  assert.equal(await run('!!customElements.get("slate-lock-stages")&&!customElements.get("slate-datum-switch")'),true);
+  await run(`window.lock=document.querySelector('slate-lock-stages');
+    window.shell=lock.shadowRoot;
+    window.next=shell.querySelector('.next');
+    window.back=shell.querySelector('.back');
+    window.lockEvents=[];
+    lock.addEventListener('slate-stagechange',e=>lockEvents.push([e.detail.stage,e.detail.status,e.bubbles,e.composed]));
+    window.lockState=()=>[lock.stage,lock.status,shell.querySelector('[aria-current="step"]')?.querySelector('.name').textContent??null];
+    window.touchPos=el=>(el.scrollIntoView({block:'center'}),[el.getBoundingClientRect().x+el.offsetWidth/2,el.getBoundingClientRect().y+el.offsetHeight/2]);
+    next.focus();`);
+  assert.deepEqual(await run('lockState()'),[0,'active','Approach']);
+  await key(' ','Space',32);
+  assert.deepEqual(await run('lockState()'),[1,'active','Secure']);
+  assert.equal(await run('shell.querySelectorAll("li[data-done]").length'),1);
+  assert.deepEqual(await run('lockEvents'),[[1,'active',true,true]]);
+  await run('lock.update({stage:2,status:"blocked"})');
+  assert.deepEqual(await run('lockState()'),[2,'blocked','Equalize']);
+  assert.equal(await run('next.disabled&&back.disabled'),true);
+  assert.equal(await run('lockEvents.length'),1);
+  await run('lock.update({status:"active"})');
+  await tapAt(await run('touchPos(next)'));
+  assert.deepEqual(await run('lockState()'),[3,'active','Exit']);
+  await tapAt(await run('touchPos(next)'));
+  assert.deepEqual(await run('lockState()'),[3,'complete',null]);
+  assert.equal(await run('shell.querySelectorAll("li[data-done]").length'),4);
+  assert.equal(await run('shell.querySelector("output").value'),'Complete');
+  assert.deepEqual(await run('lockEvents'),[[1,'active',true,true],[3,'active',true,true],[3,'complete',true,true]]);
+  assert.equal(await run('(getComputedStyle(shell.querySelector(".exit-gate")).transform,shell.getAnimations().length)'),0);
+  assert.equal(await run('(lock.setAttribute("readonly",""),next.hidden&&back.hidden)'),true);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+
+  await open('/datum-switch/');
+  assert.equal(await run('!!customElements.get("slate-datum-switch")&&!customElements.get("slate-reach-bracket")'),true);
+  await run(`window.datum=document.querySelector('slate-datum-switch');
+    window.droot=datum.shadowRoot;
+    window.select=droot.querySelector('select');
+    window.datumEvents=[];
+    datum.addEventListener('slate-datumchange',e=>datumEvents.push([e.detail.datum,e.detail.level,e.bubbles,e.composed]));
+    window.points=()=>[...droot.querySelectorAll('.measurement')].map(n=>n.getAttribute('transform'));
+    window.cells=()=>[...droot.querySelectorAll('tbody tr')].map(r=>[...r.cells].map(c=>c.textContent));
+    select.focus();`);
+  assert.equal(await run('datum.datum'),'river');
+  const pre=await run('points()');
+  assert.deepEqual(await run('cells()'),[['Sill','2.3','+2.3'],['Deck','5.4','+5.4'],['Crest','8.2','+8.2']]);
+  await key('End','End',35);await key('Enter','Enter',13);
+  assert.equal(await run('datum.datum'),'crest');
+  assert.deepEqual(await run('datumEvents'),[['crest',8.2,true,true]]);
+  assert.deepEqual(await run('points()'),pre,'Recorded marks must not move when datum changes');
+  assert.deepEqual(await run('cells()'),[['Sill','2.3','−5.9'],['Deck','5.4','−2.8'],['Crest','8.2','0.0']]);
+  await run('datum.datum="deck"');
+  assert.equal(await run('datumEvents.length'),1);
+  assert.deepEqual(await run('points()'),pre);
+  assert.equal(await run('(getComputedStyle(droot.querySelector(".baseline")).transform,droot.getAnimations().length)'),0);
+  await run(`datum.datums=[{id:'a',label:'A',level:2},{id:'b',label:'B',level:-2}];
+    window.source=[{label:'Marker',elevation:-4}];datum.measurements=source;source[0].elevation=9;datum.datum='b';`);
+  assert.deepEqual(await run('cells()'),[['Marker','-4.0','−2.0']]);
+  assert.equal(await run('datum.measurements[0].elevation'),-4);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1080,height:970,deviceScaleFactor:1,mobile:false});
+  await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await cdp('Emulation.setTouchEmulationEnabled',{enabled:false});
+  const snapshot=async scope=>{
+    if(process.env.SCREENSHOT_DIR){
+      const {data}=await cdp('Page.captureScreenshot',{format:'png'});
+      await import('node:fs/promises').then(fs=>fs.writeFile(join(process.env.SCREENSHOT_DIR,scope+'.png'),Buffer.from(data,'base64')));
+    }
+  };
+  await open('/lock-stages/');
+  const lockMotion=await run(`(()=>{
+    const lock=document.querySelector('slate-lock-stages'),root=lock.shadowRoot;
+    const chamber=root.querySelector('.chamber'),gate=root.querySelector('.entry-gate');
+    const matrix=node=>getComputedStyle(node).transform;
+    const move=(node,at)=>{
+      const ongoing=node.getAnimations().find(a=>a.transitionProperty==="transform");
+      if(!ongoing)return null;
+      ongoing.pause();ongoing.currentTime=at;
+      return matrix(node);
+    };
+    const first=matrix(chamber),entry=matrix(gate);
+    lock.update({stage:1,status:'active'});
+    const gateMiddle=move(gate,130);gate.getAnimations().forEach(a=>a.finish());
+    const gateEnd=matrix(gate),waterBefore=matrix(chamber);
+    lock.update({stage:2,status:'active'});
+    const waterMiddle=move(chamber,200);chamber.getAnimations().forEach(a=>a.finish());
+    const waterEnd=matrix(chamber);
+    return {first,entry,gateMiddle,gateEnd,waterBefore,waterMiddle,waterEnd};
+  })()`);
+  assert.equal(lockMotion.waterBefore,lockMotion.first);
+  assert.ok(lockMotion.gateMiddle&&lockMotion.gateMiddle!==lockMotion.entry&&lockMotion.gateMiddle!==lockMotion.gateEnd);
+  assert.ok(lockMotion.waterMiddle&&lockMotion.waterMiddle!==lockMotion.first&&lockMotion.waterMiddle!==lockMotion.waterEnd);
+  await snapshot('slate-lock');
+  await open('/datum-switch/');
+  const datumMotion=await run(`(()=>{
+    const datum=document.querySelector('slate-datum-switch'),root=datum.shadowRoot;
+    const guide=root.querySelector('.baseline'),matrix=()=>getComputedStyle(guide).transform;
+    const before=matrix();datum.datum='deck';matrix();
+    const a=guide.getAnimations().find(a=>a.transitionProperty==='transform');
+    if(!a)return null;
+    a.pause();a.currentTime=150;const middle=matrix();a.finish();return [before,middle,matrix()];
+  })()`);
+  assert.equal(new Set(datumMotion).size,3,'Only the comparison guide should animate to the chosen baseline');
+  await snapshot('slate-datum');
   assert.deepEqual(exceptions,[]);
   if(process.env.SCREENSHOT){
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
     await import('node:fs/promises').then(fs=>fs.writeFile(process.env.SCREENSHOT,Buffer.from(data,'base64')));
   }
-  console.log('Verified actual gallery and standalone route, native keyboard limits, pointer draft/commit pulse, 390px touch cancel and commit, reflected state, and reduced motion.');
+  console.log('Verified actual gallery and standalone route, native keyboard limits, pointer draft/commit pulse, 390px touch cancel and commit, reflected state, lock keyboard/touch/blocked/completed transitions, datum keyboard and immutable observation geometry, and reduced motion.');
 }finally{
   ws?.close();
   if(chrome.exitCode===null)chrome.kill();
