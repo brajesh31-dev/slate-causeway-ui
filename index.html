@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e7e5d8">
 <meta name="description" content="Browser-native civil engineering instruments inspired by slate survey plates and river charts.">
-<title>Slate Causeway UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./reach-bracket/reach-bracket.js"></script>
+<title>Slate Causeway UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./slate-causeway-ui.js"></script>
 </head><body>
 <header>
  <span class="kicker">SLATE CAUSEWAY · RIVER ENGINEERING STUDIES</span>
@@ -15,10 +15,13 @@
   <div class="entry-head"><div><div class="kicker">01 · REACH BRACKET</div><h2 id="bracket-heading">Set a survey reach</h2></div><a href="./reach-bracket/">Standalone demo</a></div>
   <slate-reach-bracket start="24" end="76"></slate-reach-bracket>
  </section>
- <section class="archive" aria-labelledby="notebook-title">
-   <h2 id="notebook-title">Survey notebook</h2><p>Future studies, not yet implemented.</p>
-   <dl><dt>Lock Stages</dt><dd>Move through a sequence with native back and next buttons, preserving the current step and progress after interruption.</dd>
-   <dt>Datum Switch</dt><dd>Compare an elevation against two reference levels without changing the underlying data, with a visible unit and datum readout.</dd></dl>
+ <section class="archive" aria-labelledby="lock-heading">
+  <div class="entry-head"><div><div class="kicker">02 · LOCK STAGES</div><h2 id="lock-heading">Track four checkpoints</h2></div><a href="./lock-stages/">Standalone demo</a></div>
+  <slate-lock-stages></slate-lock-stages>
+ </section>
+ <section class="archive" aria-labelledby="datum-heading">
+  <div class="entry-head"><div><div class="kicker">03 · DATUM SWITCH</div><h2 id="datum-heading">Compare elevations</h2></div><a href="./datum-switch/">Standalone demo</a></div>
+  <slate-datum-switch></slate-datum-switch>
  </section>
 </main>
 <footer>Original vector art and control code · <a href="./LICENSE">MIT</a></footer>
