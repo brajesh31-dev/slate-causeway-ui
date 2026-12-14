@@ -1,0 +1,18 @@
+:root{color-scheme:light;--paper:#e7e5d8;--ink:#263b3d;--soft:#465a59;--line:#879696;--accent:#315555}
+*{box-sizing:border-box}html{background:#d6d9cd}
+body{max-width:1160px;margin:0 auto;min-height:100svh;padding:clamp(22px,5vw,64px) clamp(16px,5.5vw,72px) 3rem;color:var(--ink);font:1rem/1.5 system-ui,sans-serif;background:linear-gradient(147deg,#f2ede0,#dce1d5 90%)}
+header{margin-bottom:1.55rem;padding:clamp(1rem,3.5vw,2.6rem) 0 1.3rem;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 1rem}
+.kicker{font:700 .73rem/1.4 ui-monospace,monospace;letter-spacing:.14em;color:#3b5b5e}
+h1{margin:.15em 0 .12em;font:500 clamp(2.65rem,9vw,6.5rem)/.95 Georgia,serif;letter-spacing:-.055em}
+h1,.intro,.kicker{grid-column:1}
+.intro{max-width:56ch;color:var(--soft);margin:.34rem 0 0}
+.emblem{width:clamp(2.2rem,12vw,7.7rem);grid-column:2;grid-row:1/4}
+main{max-width:895px;margin:auto}
+.entry-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;margin-bottom:.5rem}
+h2{margin:0;font:600 clamp(1.25rem,4vw,1.7rem) Georgia,serif}
+a{color:#275256;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid #497278;outline-offset:4px}
+.archive{margin-top:2rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.archive p{color:var(--soft);max-width:69ch}
+.archive dt{font-weight:700}.archive dd{margin:0 0 .55rem;color:var(--soft)}
+footer{margin-top:2.25rem;padding-top:1rem;border-top:1px solid var(--line);color:#4b6060;font-size:.84rem}
