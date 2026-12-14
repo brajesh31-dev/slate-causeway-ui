@@ -1,10 +1,12 @@
 # Slate Causeway UI
 
-A field instruments prototype with an original slate river chart. **Reach Bracket is implemented.** Lock Stages and Datum Switch are future concepts, not installable modules.
+A field instruments prototype with an original slate river chart. The gallery contains Reach Bracket, Lock Stages, and Datum Switch, three independent controls with no runtime dependencies. All values and drawings in the demos are illustrative, not equipment controls or navigation data.
 
 - [Run the gallery](#run-the-gallery)
 - [Integrate Reach Bracket](#integrate-reach-bracket)
-- [Test the instrument](#test-the-instrument)
+- [Integrate Lock Stages](#integrate-lock-stages)
+- [Integrate Datum Switch](#integrate-datum-switch)
+- [Test the instruments](#test-the-instruments)
 
 ## Run the gallery
 
@@ -34,7 +36,25 @@ Open the gallery root in your browser, or its [standalone Reach Bracket demo](./
 - Use pointer, touch, or the labeled native ranges with keyboard. A chart drag lifts the closer lever before moving the selected bracket. The selected reach gets a brief settle highlight after commit. A cancelled pointer drag returns to the last committed range without a new commit event.
 - The textual endpoints and accessible native range values do not depend on color or SVG. Reduced motion keeps direct position feedback and skips decorative movement.
 
-## Test the instrument
+## Integrate Lock Stages
+
+```html
+<script type="module" src="./lock-stages/lock-stages.js"></script>
+<slate-lock-stages stage="1" status="active"></slate-lock-stages>
+```
+
+`stage` is a zero-based checkpoint: Approach, Secure, Equalize, or Exit. Use `element.update({stage: 2, status: "blocked"})` to update the visible state in one operation. Status is `active`, `blocked` (navigation disabled while the host resolves an issue), or `complete` (all checkpoints recorded; the stage moves to Exit). Add `readonly` to hide navigation and drive the indicator entirely from your app. Native button changes emit the composed, bubbling `slate-stagechange` event with `{stage,status}`. Programmatic updates emit none. The ordered list exposes the current step outside the artwork.
+
+## Integrate Datum Switch
+
+```html
+<script type="module" src="./datum-switch/datum-switch.js"></script>
+<slate-datum-switch datum="deck"></slate-datum-switch>
+```
+
+Assign `element.datums` to an array of `{id, label, level}` entries and `element.measurements` to an array of `{label, elevation}` entries. Values are absolute meters. Each array accepts up to nine valid entries. Choose a datum by its ID with `element.datum`; this changes only the reference overlay and the displayed difference, `elevation - level`. Recorded heights and chart markers stay fixed. The native select emits the composed, bubbling `slate-datumchange` event with `{datum,level}` for user changes only. This component does no survey conversion and is not navigational equipment.
+
+## Test the instruments
 
 ```sh
 npm test
@@ -42,6 +62,6 @@ npm run test:packages
 CHROME_PATH=/path/to/chromium npm run test:browser
 ```
 
-The package tests verify offline installs from local tarballs. No registry or release has been published. The artwork is illustrative and not intended for navigation.
+The package tests verify offline installs from local tarballs. No registry or release has been published. The isolated demo for each control imports only its own module.
 
-[Architecture](./docs/ARCHITECTURE.md) · [Project notice](./NOTICE.md) · [MIT license](./LICENSE)
+[Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Project notice](./NOTICE.md) · [MIT license](./LICENSE)
