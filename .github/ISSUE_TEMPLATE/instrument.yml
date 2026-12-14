@@ -1,0 +1,22 @@
+name: Instrument bug
+description: Report a wrong state, keyboard problem, or package issue in Slate Causeway.
+title: "[Bug]: "
+body:
+  - type: dropdown
+    id: control
+    attributes:
+      label: Affected area
+      options:
+        - Reach Bracket
+        - Lock Stages
+        - Datum Switch
+        - Gallery or package
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction and expected behavior
+      description: Name the exact route, browser, input and reduced-motion setting. Use test values, not private survey data.
+    validations:
+      required: true
