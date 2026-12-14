@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e7e5d8">
+<meta name="description" content="Browser-native civil engineering instruments inspired by slate survey plates and river charts.">
+<title>Slate Causeway UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./reach-bracket/reach-bracket.js"></script>
+</head><body>
+<header>
+ <span class="kicker">SLATE CAUSEWAY · RIVER ENGINEERING STUDIES</span>
+ <h1>Slate<br>Causeway</h1>
+ <p class="intro">Practical controls drawn as field instruments: contour lines etched in slate, weathered brass, and the colored reach of a river survey.</p>
+ <svg class="emblem" viewBox="0 0 110 110" aria-hidden="true"><path d="M16 6H94L104 16V94L94 104H16L6 94V16Z" fill="#536b69" stroke="#29484b" stroke-width="2"/><path d="M20 13H91L97 20V90L90 97H20L13 90V20Z" fill="none" stroke="#b0bc9d" stroke-width="1.2"/><path d="M14 38C40 25 66 79 96 63M14 49C38 40 70 90 96 73M14 61C37 48 68 97 96 85" fill="none" stroke="#8db2a8"/><path d="M40 24V83M69 24V83M40 50H69M40 60H69" fill="none" stroke="#edd4a3" stroke-width="2.4"/><path d="M39 35H52M57 72H70" stroke="#ecd2a5" stroke-width="1.15"/></svg>
+</header>
+<main>
+ <section aria-labelledby="bracket-heading">
+  <div class="entry-head"><div><div class="kicker">01 · REACH BRACKET</div><h2 id="bracket-heading">Set a survey reach</h2></div><a href="./reach-bracket/">Standalone demo</a></div>
+  <slate-reach-bracket start="24" end="76"></slate-reach-bracket>
+ </section>
+ <section class="archive" aria-labelledby="notebook-title">
+   <h2 id="notebook-title">Survey notebook</h2><p>Future studies, not yet implemented.</p>
+   <dl><dt>Lock Stages</dt><dd>Move through a sequence with native back and next buttons, preserving the current step and progress after interruption.</dd>
+   <dt>Datum Switch</dt><dd>Compare an elevation against two reference levels without changing the underlying data, with a visible unit and datum readout.</dd></dl>
+ </section>
+</main>
+<footer>Original vector art and control code · <a href="./LICENSE">MIT</a></footer>
+</body></html>
